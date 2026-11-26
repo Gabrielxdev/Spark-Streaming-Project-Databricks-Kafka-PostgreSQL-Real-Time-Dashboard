@@ -1,0 +1,38 @@
+# ============================================================
+# .gitignore — Projeto FinGuard
+# Objetivo: manter fora do Git credenciais, dados e artefatos
+# gerados automaticamente.
+# ============================================================
+
+# ------------------------------------------------------------
+# 1) Notebooks soltos com conteúdo sensível
+# ------------------------------------------------------------
+# 01_kafka_streaming_test: configuração Kafka/SASL com credenciais
+#   do Confluent (cluster/tópico já deletados, mas não versionar).
+# 02_Setup_Secret_Scope: imprime o PAT da sessão no output do
+#   notebook — ao exportar, o output (com o token) iria junto.
+01_kafka_streaming_test.ipynb
+02_Setup_Secret_Scope.py
+
+# ------------------------------------------------------------
+# 2) Dados (CSVs sintéticos/brutos não versionam)
+# ------------------------------------------------------------
+*.csv
+
+# ------------------------------------------------------------
+# 3) Artefatos gerados por streaming e Python
+# ------------------------------------------------------------
+# Checkpoints e schemas do Auto Loader / Spark
+**/checkpoint/
+**/schema/
+# Cache e bytecodes Python
+__pycache__/
+*.pyc
+# Outputs de notebook do Jupyter
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------
+# 4) Sistema operacional
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db

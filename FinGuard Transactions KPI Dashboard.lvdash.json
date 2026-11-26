@@ -1,0 +1,1123 @@
+{
+  "datasets": [
+    {
+      "name": "transactions_kpis",
+      "displayName": "Transações — KPIs",
+      "config": {
+        "source": "finguard.silver.transactions",
+        "measures": [
+          {
+            "name": "transaction_count",
+            "displayName": "Nº de transações",
+            "expr": "COUNT(1)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_amount",
+            "displayName": "Valor total transacionado",
+            "expr": "SUM(amount)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "avg_transaction_amount",
+            "displayName": "Valor médio por transação",
+            "expr": "AVG(amount)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "max_transaction_amount",
+            "displayName": "Valor máximo de transação",
+            "expr": "MAX(amount)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "international_count",
+            "displayName": "Transações internacionais",
+            "expr": "COUNT(1) FILTER (WHERE is_international = true)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "transactions_today",
+            "displayName": "Transações hoje",
+            "expr": "COUNT(1) FILTER (WHERE DATE(transaction_timestamp) = CURRENT_DATE())",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "avg_amount_today",
+            "displayName": "Valor médio hoje",
+            "expr": "AVG(amount) FILTER (WHERE DATE(transaction_timestamp) = CURRENT_DATE())",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "transaction_count_24h",
+            "displayName": "Transações nas últimas 24h",
+            "expr": "COUNT(1) FILTER (WHERE transaction_timestamp >= CURRENT_TIMESTAMP() - INTERVAL 24 HOURS)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "transaction_count_7d",
+            "displayName": "Transações nos últimos 7 dias",
+            "expr": "COUNT(1) FILTER (WHERE transaction_timestamp >= CURRENT_TIMESTAMP() - INTERVAL 7 DAYS)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_amount_7d",
+            "displayName": "Valor transacionado nos últimos 7 dias",
+            "expr": "SUM(amount) FILTER (WHERE transaction_timestamp >= CURRENT_TIMESTAMP() - INTERVAL 7 DAYS)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "KPIs de transações — volume, valor e dimensões operacionais sobre finguard.silver.transactions.",
+        "dimensions": [
+          {
+            "name": "transaction_date",
+            "expr": "DATE_TRUNC('DAY', transaction_timestamp)",
+            "displayName": "Data da transação",
+            "format": {
+              "type": "date",
+              "dateFormat": "year_month_day"
+            }
+          },
+          {
+            "name": "transaction_hour",
+            "expr": "DATE_TRUNC('HOUR', transaction_timestamp)",
+            "displayName": "Hora da transação",
+            "format": {
+              "type": "date_time",
+              "dateFormat": "no_date",
+              "timeFormat": "locale_hour_minute"
+            }
+          },
+          {
+            "name": "transaction_minute",
+            "expr": "DATE_TRUNC('MINUTE', transaction_timestamp)",
+            "displayName": "Minuto da transação",
+            "format": {
+              "type": "date_time",
+              "dateFormat": "no_date",
+              "timeFormat": "locale_hour_minute_second"
+            }
+          },
+          {
+            "expr": "status",
+            "displayName": "Status"
+          },
+          {
+            "expr": "transaction_type",
+            "displayName": "Tipo de transação"
+          },
+          {
+            "expr": "payment_channel",
+            "displayName": "Canal de pagamento"
+          },
+          {
+            "expr": "merchant_category",
+            "displayName": "Categoria do merchant"
+          },
+          {
+            "expr": "merchant_name",
+            "displayName": "Merchant"
+          },
+          {
+            "expr": "country",
+            "displayName": "País"
+          },
+          {
+            "expr": "city",
+            "displayName": "Cidade"
+          },
+          {
+            "expr": "currency",
+            "displayName": "Moeda"
+          },
+          {
+            "expr": "is_international",
+            "displayName": "Internacional"
+          }
+        ]
+      }
+    },
+    {
+      "name": "alerts_kpis",
+      "displayName": "Alertas de alto valor — KPIs",
+      "config": {
+        "source": "finguard.gold.high_value_transactions_alert",
+        "measures": [
+          {
+            "name": "alert_count",
+            "displayName": "Nº de alertas",
+            "expr": "COUNT(1)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "alert_amount_total",
+            "displayName": "Valor total alertado",
+            "expr": "SUM(transaction_amount)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "alert_amount_avg",
+            "displayName": "Valor médio alertado",
+            "expr": "AVG(transaction_amount)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "alert_amount_max",
+            "displayName": "Valor máximo alertado",
+            "expr": "MAX(transaction_amount)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "alert_excess_total",
+            "displayName": "Excesso sobre o limite",
+            "expr": "SUM(transaction_amount - CAST(transaction_limit AS DOUBLE))",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "alerts_today",
+            "displayName": "Alertas hoje",
+            "expr": "COUNT(1) FILTER (WHERE DATE(alert_ts) = CURRENT_DATE())",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "alert_count_24h",
+            "displayName": "Alertas nas últimas 24h",
+            "expr": "COUNT(1) FILTER (WHERE alert_ts >= CURRENT_TIMESTAMP() - INTERVAL 24 HOURS)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "alert_count_7d",
+            "displayName": "Alertas nos últimos 7 dias",
+            "expr": "COUNT(1) FILTER (WHERE alert_ts >= CURRENT_TIMESTAMP() - INTERVAL 7 DAYS)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "KPIs de alertas de transações acima do limite do cliente (finguard.gold.high_value_transactions_alert).",
+        "dimensions": [
+          {
+            "name": "alert_date",
+            "expr": "DATE_TRUNC('DAY', alert_ts)",
+            "displayName": "Data do alerta",
+            "format": {
+              "type": "date",
+              "dateFormat": "year_month_day"
+            }
+          },
+          {
+            "name": "alert_hour",
+            "expr": "DATE_TRUNC('HOUR', alert_ts)",
+            "displayName": "Hora do alerta",
+            "format": {
+              "type": "date_time",
+              "dateFormat": "no_date",
+              "timeFormat": "locale_hour_minute"
+            }
+          },
+          {
+            "expr": "alert_type",
+            "displayName": "Tipo de alerta"
+          },
+          {
+            "expr": "customer_name",
+            "displayName": "Cliente"
+          },
+          {
+            "expr": "merchant_name",
+            "displayName": "Merchant"
+          },
+          {
+            "expr": "merchant_category",
+            "displayName": "Categoria do merchant"
+          },
+          {
+            "expr": "payment_channel",
+            "displayName": "Canal de pagamento"
+          },
+          {
+            "expr": "transaction_type",
+            "displayName": "Tipo de transação"
+          },
+          {
+            "expr": "country",
+            "displayName": "País"
+          },
+          {
+            "expr": "city",
+            "displayName": "Cidade"
+          },
+          {
+            "expr": "status",
+            "displayName": "Status"
+          }
+        ]
+      }
+    },
+    {
+      "name": "customers_kpis",
+      "displayName": "Clientes — KPIs",
+      "config": {
+        "source": "finguard.silver.customers",
+        "measures": [
+          {
+            "name": "customer_count",
+            "displayName": "Nº de clientes",
+            "expr": "COUNT(DISTINCT customer_id)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "avg_risk_score",
+            "displayName": "Score de risco médio",
+            "expr": "AVG(risk_score)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "avg_annual_income",
+            "displayName": "Renda anual média",
+            "expr": "AVG(annual_income)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "avg_transaction_limit",
+            "displayName": "Limite médio de transação",
+            "expr": "AVG(transaction_limit)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "high_risk_count",
+            "displayName": "Clientes de alto risco (score > 70)",
+            "expr": "COUNT(DISTINCT customer_id) FILTER (WHERE risk_score > 70)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "KPIs de clientes sobre finguard.silver.customers.",
+        "dimensions": [
+          {
+            "expr": "customer_segment",
+            "displayName": "Segmento"
+          },
+          {
+            "expr": "card_type",
+            "displayName": "Tipo de cartão"
+          },
+          {
+            "expr": "gender",
+            "displayName": "Gênero"
+          },
+          {
+            "expr": "country",
+            "displayName": "País"
+          },
+          {
+            "expr": "state",
+            "displayName": "Estado"
+          },
+          {
+            "expr": "city",
+            "displayName": "Cidade"
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_customers_alerts",
+      "displayName": "Top 10 clientes por alertas (7 dias)",
+      "config": {
+        "source": "SELECT customer_name, COUNT(*) AS cnt FROM (\n  SELECT customer_name, alert_timestamp AS alert_ts FROM finguard.gold.fraud_card_alert\n  UNION ALL\n  SELECT customer_name, alert_ts FROM finguard.gold.high_value_transactions_alert\n) a\nWHERE alert_ts >= CURRENT_TIMESTAMP() - INTERVAL 7 DAYS\nGROUP BY customer_name\nORDER BY cnt DESC\nLIMIT 10",
+        "measures": [
+          {
+            "name": "alert_count",
+            "displayName": "Nº de alertas",
+            "expr": "SUM(cnt)",
+            "format": {
+              "type": "number",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Top 10 clientes por número de alertas nos últimos 7 dias.",
+        "dimensions": [
+          {
+            "expr": "customer_name",
+            "displayName": "Cliente"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "145c3218",
+      "displayName": "Resumo",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_transaction_count",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "transactions_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(transaction_count)",
+                      "expression": "MEASURE(`transaction_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Nº de transações"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(transaction_count)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_total_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "transactions_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(total_amount)",
+                      "expression": "MEASURE(`total_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Valor total transacionado"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_amount)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_avg_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "transactions_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(avg_transaction_amount)",
+                      "expression": "MEASURE(`avg_transaction_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Valor médio por transação"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(avg_transaction_amount)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_alert_count",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "alerts_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(alert_count)",
+                      "expression": "MEASURE(`alert_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Nº de alertas de alto valor"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(alert_count)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_customer_count",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "customers_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(customer_count)",
+                      "expression": "MEASURE(`customer_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Nº de clientes"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(customer_count)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_alert_amount",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "alerts_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(alert_amount_total)",
+                      "expression": "MEASURE(`alert_amount_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Valor total alertado"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(alert_amount_total)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "line_amount_by_day",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "transactions_kpis",
+                  "fields": [
+                    {
+                      "name": "transaction_hour",
+                      "expression": "`transaction_hour`"
+                    },
+                    {
+                      "name": "measure(transaction_count_24h)",
+                      "expression": "MEASURE(`transaction_count_24h`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Transações por hora (últimas 24h)"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "transaction_hour",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(transaction_count_24h)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 8,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_channel_count",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "transactions_kpis",
+                  "fields": [
+                    {
+                      "name": "payment_channel",
+                      "expression": "`payment_channel`"
+                    },
+                    {
+                      "name": "measure(transaction_count)",
+                      "expression": "MEASURE(`transaction_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Transações por canal de pagamento"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "payment_channel",
+                  "displayName": "payment_channel",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(transaction_count)",
+                  "displayName": "transaction_count",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "payment_channel",
+                  "displayName": "payment_channel",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 6,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_segment_customers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "customers_kpis",
+                  "fields": [
+                    {
+                      "name": "customer_segment",
+                      "expression": "`customer_segment`"
+                    },
+                    {
+                      "name": "measure(customer_count)",
+                      "expression": "MEASURE(`customer_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Clientes por segmento"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "customer_segment",
+                  "displayName": "customer_segment",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(customer_count)",
+                  "displayName": "customer_count",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "customer_segment",
+                  "displayName": "customer_segment",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 11,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_transactions_today",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "transactions_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(transactions_today)",
+                      "expression": "MEASURE(`transactions_today`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Transações Hoje"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(transactions_today)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_alerts_today",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "alerts_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(alerts_today)",
+                      "expression": "MEASURE(`alerts_today`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Alertas Hoje"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(alerts_today)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_top_customers_p1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "top_customers_alerts",
+                  "fields": [
+                    {
+                      "name": "measure(alert_count)",
+                      "expression": "MEASURE(`alert_count`)"
+                    },
+                    {
+                      "name": "customer_name",
+                      "expression": "`customer_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Clientes por Alertas (7 dias)"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "measure(alert_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "customer_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "w_merchant_cat_p1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "transactions_kpis",
+                  "fields": [
+                    {
+                      "name": "measure(total_amount_7d)",
+                      "expression": "MEASURE(`total_amount_7d`)"
+                    },
+                    {
+                      "name": "merchant_category",
+                      "expression": "`merchant_category`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Valor por Categoria de Merchant (7 dias)"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "measure(total_amount_7d)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "merchant_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "dark": "#0B0E13"
+      },
+      "widgetBackgroundColor": {
+        "dark": "#141922"
+      },
+      "widgetBorderColor": {
+        "dark": "#232B36"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#3B9DE0"
+      },
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED",
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Inter"
+        }
+      },
+      "gridLineColor": {
+        "dark": "#232B36"
+      }
+    },
+    "applyModeEnabled": false
+  }
+}
